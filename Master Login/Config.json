@@ -1,0 +1,22 @@
+{
+  "accountsTable": "[RPA_Statistics].[dbo].[MasterLogin_Accounts]",
+  "otpTable": "[RPA_Statistics].[dbo].[otp_resolve]",
+  "lockOwner": "Master Login",
+  "tokenAssetName": "MasterLogin_Token",
+  "heartbeatAssetName": "MasterLogin_Heartbeat",
+  "heartbeatFormat": "yyyy-MM-dd HH:mm:ss",
+  "otpMaxTrials": 2,
+  "otpWaitMinutes": 3,
+  "otpPollSeconds": 5,
+  "signInMaxAttempts": 5,
+  "refreshIntervalMinutes": 9,
+  "refreshMaxAttempts": 2,
+  "stopCheckSeconds": 30,
+  "portalBaseUrl": "https://10.20.129.197/ftthPortalBE",
+  "captchaImagePath": "\\\\172.30.53.227\\UiPath Studio WorkPlace\\TE Bitstream Speed Optimization\\Captcha\\MasterLogin.png",
+  "passwordExpiredNotifyTo": "mazen.ehababoali@vodafone.com;DataIntelligenceFixedNetwork@Vodafone.com.eg",
+  "passwordExpiredNotifyCc": "DI-RPAAndDigitalSolutions@Vodafone.com.eg",
+  "smtpServer": "10.230.30.32",
+  "smtpPort": 25,
+  "mailFrom": "RPA.Robot@vodafone.com"
+}

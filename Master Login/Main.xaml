@@ -1,0 +1,415 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:v="clr-namespace:Vodafone_Egypt_Database_Logging;assembly=Vodafone-Egypt.Database.Logging" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<mva:VisualBasic.Settings>
+<x:Null />
+</mva:VisualBasic.Settings>
+<sap2010:WorkflowViewState.IdRef>Main_1</sap2010:WorkflowViewState.IdRef>
+<TextExpression.NamespacesForImplementation>
+<scg:List x:TypeArguments="x:String" Capacity="116">
+<x:String>System.Activities</x:String>
+<x:String>System.Activities.Statements</x:String>
+<x:String>System.Activities.Expressions</x:String>
+<x:String>System.Activities.Validation</x:String>
+<x:String>System.Activities.XamlIntegration</x:String>
+<x:String>Microsoft.VisualBasic</x:String>
+<x:String>Microsoft.VisualBasic.Activities</x:String>
+<x:String>System</x:String>
+<x:String>System.Collections</x:String>
+<x:String>System.Collections.Generic</x:String>
+<x:String>System.Data</x:String>
+<x:String>System.Diagnostics</x:String>
+<x:String>System.Drawing</x:String>
+<x:String>System.IO</x:String>
+<x:String>System.Linq</x:String>
+<x:String>System.Net.Mail</x:String>
+<x:String>System.Xml</x:String>
+<x:String>System.Xml.Linq</x:String>
+<x:String>UiPath.Core</x:String>
+<x:String>UiPath.Core.Activities</x:String>
+<x:String>System.Windows.Markup</x:String>
+<x:String>System.ComponentModel</x:String>
+<x:String>System.Runtime.Serialization</x:String>
+<x:String>System.Xml.Serialization</x:String>
+<x:String>UiPath.CSV</x:String>
+<x:String>UiPath.CSV.Activities</x:String>
+<x:String>System.Reflection</x:String>
+<x:String>System.Runtime.InteropServices</x:String>
+<x:String>UiPath.DataTableUtilities</x:String>
+<x:String>System.Collections.ObjectModel</x:String>
+<x:String>System.Activities.DynamicUpdate</x:String>
+<x:String>UiPath.UIAutomationNext.Enums</x:String>
+<x:String>UiPath.UIAutomationCore.Contracts</x:String>
+<x:String>UiPath.UIAutomationNext.Activities</x:String>
+<x:String>UiPath.Platform.ObjectLibrary</x:String>
+<x:String>UiPath.Shared.Activities</x:String>
+<x:String>System.Security</x:String>
+<x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+<x:String>UiPath.UIAutomationNext.Contracts</x:String>
+<x:String>UiPath.FTP</x:String>
+<x:String>UiPath.FTP.Activities</x:String>
+<x:String>UiPath.Mail</x:String>
+<x:String>UiPath.Mail.SMTP.Activities</x:String>
+<x:String>UiPath.Mail.Activities</x:String>
+<x:String>UiPath.Platform.ResourceHandling</x:String>
+<x:String>UiPath.Database</x:String>
+<x:String>Vodafone_Egypt_Database_Logging</x:String>
+<x:String>System.Net</x:String>
+<x:String>UiPath.Mail.Activities.Business.HtmlEditor</x:String>
+<x:String>UiPath.Mail.Activities.Business</x:String>
+<x:String>Newtonsoft.Json.Linq</x:String>
+<x:String>Newtonsoft.Json</x:String>
+<x:String>System.Dynamic</x:String>
+<x:String>System.Collections.Specialized</x:String>
+<x:String>UiPath.Web</x:String>
+<x:String>UiPath.Web.Activities</x:String>
+<x:String>UiPath.Database.Activities</x:String>
+<x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+<x:String>UiPath.Core.Activities.Orchestrator</x:String>
+<x:String>Microsoft.Exchange.WebServices.Data</x:String>
+<x:String>UiPath.Mail.Exchange</x:String>
+<x:String>UiPath.Mail.Exchange.Activities</x:String>
+<x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+<x:String>System.Text.RegularExpressions</x:String>
+<x:String>UiPath.Excel</x:String>
+<x:String>UiPath.Excel.Activities</x:String>
+</scg:List>
+</TextExpression.NamespacesForImplementation>
+<TextExpression.ReferencesForImplementation>
+<scg:List x:TypeArguments="AssemblyReference" Capacity="90">
+<AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+<AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+<AssemblyReference>mscorlib</AssemblyReference>
+<AssemblyReference>Newtonsoft.Json</AssemblyReference>
+<AssemblyReference>NPOI</AssemblyReference>
+<AssemblyReference>PresentationCore</AssemblyReference>
+<AssemblyReference>PresentationFramework</AssemblyReference>
+<AssemblyReference>System</AssemblyReference>
+<AssemblyReference>System.Activities</AssemblyReference>
+<AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+<AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+<AssemblyReference>System.Core</AssemblyReference>
+<AssemblyReference>System.Data</AssemblyReference>
+<AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+<AssemblyReference>System.Drawing</AssemblyReference>
+<AssemblyReference>System.Linq</AssemblyReference>
+<AssemblyReference>System.Memory</AssemblyReference>
+<AssemblyReference>System.ObjectModel</AssemblyReference>
+<AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+<AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+<AssemblyReference>System.ServiceModel</AssemblyReference>
+<AssemblyReference>System.ValueTuple</AssemblyReference>
+<AssemblyReference>System.Xaml</AssemblyReference>
+<AssemblyReference>System.Xml</AssemblyReference>
+<AssemblyReference>System.Xml.Linq</AssemblyReference>
+<AssemblyReference>UiPath.Database</AssemblyReference>
+<AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Excel</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+<AssemblyReference>UiPath.FTP</AssemblyReference>
+<AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Platform</AssemblyReference>
+<AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Web</AssemblyReference>
+<AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+<AssemblyReference>Vodafone-Egypt.Database.Logging</AssemblyReference>
+<AssemblyReference>WindowsBase</AssemblyReference>
+<AssemblyReference>System.Collections.Immutable</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices.Auth</AssemblyReference>
+<AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+</scg:List>
+</TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Master Login">
+<Sequence.Variables>
+<Variable x:TypeArguments="njl:JObject" Name="config" />
+<Variable x:TypeArguments="x:String" Name="configText" />
+<Variable x:TypeArguments="x:String" Name="configPath" Default="Config.json" />
+<Variable x:TypeArguments="ui:DatabaseConnection" Name="db_conn" />
+<Variable x:TypeArguments="x:String" Name="accountsTable" />
+<Variable x:TypeArguments="x:String" Name="lockOwner" />
+<Variable x:TypeArguments="x:String" Name="lockedBy" />
+<Variable x:TypeArguments="x:String" Name="tokenAssetName" />
+<Variable x:TypeArguments="x:String" Name="heartbeatAssetName" />
+<Variable x:TypeArguments="x:String" Name="heartbeatFormat" />
+<Variable x:TypeArguments="x:Int32" Name="refreshIntervalMinutes" />
+<Variable x:TypeArguments="x:Int32" Name="stopCheckSeconds" />
+<Variable x:TypeArguments="x:String" Name="currentAccount" />
+<Variable x:TypeArguments="x:String" Name="token" />
+<Variable x:TypeArguments="x:String" Name="newToken" />
+<Variable x:TypeArguments="x:String" Name="loginResult" />
+<Variable x:TypeArguments="x:Boolean" Name="loggedIn" Default="False" />
+<Variable x:TypeArguments="x:Boolean" Name="needLogin" Default="True" />
+<Variable x:TypeArguments="x:Boolean" Name="stopRequested" Default="False" />
+<Variable x:TypeArguments="x:Boolean" Name="refreshOk" Default="False" />
+<Variable x:TypeArguments="s:DateTime" Name="lastRefresh" />
+<Variable x:TypeArguments="sd:DataTable" Name="acquireDT" />
+<Variable x:TypeArguments="sd:DataTable" Name="statusDT" />
+<Variable x:TypeArguments="x:Int32" Name="statusRows" Default="0" />
+</Sequence.Variables>
+<TryCatch DisplayName="Try Catch - Master Login (releases account on any error)">
+<TryCatch.Try>
+<Sequence DisplayName="Run">
+<ui:ReadTextFile File="{x:Null}" Content="[configText]" DisplayName="Read Config" FileName="[configPath]" />
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize Config" JsonObject="[config]" JsonString="[configText]" />
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[accountsTable]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[config("accountsTable").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[lockOwner]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[config("lockOwner").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[tokenAssetName]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[config("tokenAssetName").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[heartbeatAssetName]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[config("heartbeatAssetName").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[heartbeatFormat]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[config("heartbeatFormat").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Int32">[refreshIntervalMinutes]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Int32">[config("refreshIntervalMinutes").ToObject(Of Int32)()]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Int32">[stopCheckSeconds]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Int32">[config("stopCheckSeconds").ToObject(Of Int32)()]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[currentAccount]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign lockedBy (unique per job)">
+<Assign.To><OutArgument x:TypeArguments="x:String">[lockedBy]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[lockOwner + " | " + Environment.MachineName + " | " + Now.ToString("yyyy-MM-dd HH:mm:ss.fff")]</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login started. Lock id: &quot; + lockedBy + &quot;, accounts table: &quot; + accountsTable + &quot;, token asset: &quot; + tokenAssetName + &quot;, heartbeat asset: &quot; + heartbeatAssetName]" />
+<v:Start_RPA_Database_Connection DisplayName="Start RPA Database Connection" db_conn="[db_conn]" />
+<DoWhile DisplayName="Do While - Keep token alive until Orchestrator Stop" Condition="[Not stopRequested]">
+<Sequence DisplayName="Cycle">
+<If DisplayName="If - Need login?" Condition="[needLogin]">
+<If.Then>
+<Sequence DisplayName="Login Phase">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[loggedIn]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">False</InArgument></Assign.Value>
+</Assign>
+<DoWhile DisplayName="Do While - Try accounts until one logs in" Condition="[Not loggedIn]">
+<Sequence DisplayName="Try Account">
+<If DisplayName="If - Holding an account?" Condition="[String.IsNullOrEmpty(currentAccount)]">
+<If.Then>
+<Sequence DisplayName="Select Free Account (atomic)">
+<ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DataTable="[acquireDT]" DisplayName="Execute Query - Take free account" ExistingDbConnection="[db_conn]" Sql="[&quot;WITH next_account AS (SELECT TOP (1) * FROM &quot; + accountsTable + &quot; WITH (UPDLOCK, READPAST, ROWLOCK) WHERE [status] = 'free' ORDER BY [last_updated] ASC, [account_id] ASC) UPDATE next_account SET [status] = 'in use', [locked_by] = @lockedBy, [last_updated] = GETDATE() OUTPUT inserted.[account_name];&quot;]">
+<ui:ExecuteQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="lockedBy">[lockedBy]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteQuery.Parameters>
+</ui:ExecuteQuery>
+<If DisplayName="If - No free account?" Condition="[acquireDT Is Nothing OrElse acquireDT.Rows.Count = 0]">
+<If.Then>
+<Sequence DisplayName="No Free Accounts">
+<ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DataTable="[statusDT]" DisplayName="Execute Query - Status summary" ExistingDbConnection="[db_conn]" Sql="[&quot;SELECT [account_name], [status] FROM &quot; + accountsTable + &quot; ORDER BY [status], [account_name]&quot;]">
+<ui:ExecuteQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument" />
+</ui:ExecuteQuery.Parameters>
+</ui:ExecuteQuery>
+<Throw Exception="[New Exception(&quot;Master Login: NO FREE ACCOUNTS left in &quot; + accountsTable + &quot;. Current statuses: &quot; + String.Join(&quot; ; &quot;, statusDT.AsEnumerable().GroupBy(Function(r) r(&quot;status&quot;).ToString).Select(Function(g) g.Key + &quot; (&quot; + g.Count().ToString + &quot;): &quot; + String.Join(&quot;, &quot;, g.Select(Function(r) r(&quot;account_name&quot;).ToString)))) + &quot;. Fix the passwords / OTP of the blocked accounts and set them back to 'free'.&quot;)]" />
+</Sequence>
+</If.Then>
+</If>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[currentAccount]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[acquireDT.Rows(0)("account_name").ToString]</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: ACCOUNT SELECTED &quot; + currentAccount + &quot;, status free -&gt; in use&quot;]" />
+</Sequence>
+</If.Then>
+<If.Else>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: re-login with the account this job already holds: &quot; + currentAccount]" />
+</If.Else>
+</If>
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Login_Account.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="Login_Account.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="x:String" x:Key="accountName">[currentAccount]</InArgument>
+<InArgument x:TypeArguments="ui:DatabaseConnection" x:Key="db_conn">[db_conn]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="otpTable">[config("otpTable").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="portalBaseUrl">[config("portalBaseUrl").ToString]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="captchaImagePath">[config("captchaImagePath").ToString]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="otpMaxTrials">[config("otpMaxTrials").ToObject(Of Int32)()]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="otpWaitMinutes">[config("otpWaitMinutes").ToObject(Of Int32)()]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="otpPollSeconds">[config("otpPollSeconds").ToObject(Of Int32)()]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="signInMaxAttempts">[config("signInMaxAttempts").ToObject(Of Int32)()]</InArgument>
+<OutArgument x:TypeArguments="x:String" x:Key="loginResult">[loginResult]</OutArgument>
+<OutArgument x:TypeArguments="x:String" x:Key="token">[token]</OutArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: LOGIN RESULT for &quot; + currentAccount + &quot;: &quot; + loginResult]" />
+<If DisplayName="If - Login succeeded?" Condition="[loginResult = &quot;success&quot;]">
+<If.Then>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[loggedIn]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">True</InArgument></Assign.Value>
+</Assign>
+</If.Then>
+<If.Else>
+<Sequence DisplayName="Block Account And Try Next">
+<ui:ExecuteNonQuery AffectedRecords="[statusRows]" ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DisplayName="Execute Non Query - Set blocked status" ExistingDbConnection="[db_conn]" Sql="[&quot;UPDATE &quot; + accountsTable + &quot; SET [status] = @newStatus, [locked_by] = NULL, [last_updated] = GETDATE() WHERE [account_name] = @account AND [status] = 'in use' AND [locked_by] = @lockedBy&quot;]">
+<ui:ExecuteNonQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument">
+<InArgument x:TypeArguments="x:String" x:Key="newStatus">[loginResult]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="account">[currentAccount]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="lockedBy">[lockedBy]</InArgument>
+</scg:Dictionary>
+</ui:ExecuteNonQuery.Parameters>
+</ui:ExecuteNonQuery>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: account &quot; + currentAccount + &quot; status in use -&gt; &quot; + loginResult + &quot; (rows updated: &quot; + statusRows.ToString + &quot;). Moving to the next free account.&quot;]" />
+<If Condition="[loginResult = &quot;password expired&quot;]">
+<If.Then>
+<TryCatch DisplayName="Try Catch - Password expired mail">
+<TryCatch.Try>
+<ui:SendMail Bcc="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Body="[&quot;The &quot; + currentAccount + &quot; account password needs to be reset. Master Login set it to 'password expired' in &quot; + accountsTable + &quot;; set it back to 'free' after the reset.&quot;]" Cc="[config(&quot;passwordExpiredNotifyCc&quot;).ToString]" DisplayName="Send SMTP Mail Message - Password expired" EnableSSL="True" From="[config(&quot;mailFrom&quot;).ToString]" IgnoreCRL="False" IsBodyHtml="True" Port="[config(&quot;smtpPort&quot;).ToObject(Of Int32)()]" SecureConnection="Auto" Server="[config(&quot;smtpServer&quot;).ToString]" Subject="FTTH Account Password Reseting" To="[config(&quot;passwordExpiredNotifyTo&quot;).ToString]">
+<ui:SendMail.Files>
+<scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+</ui:SendMail.Files>
+</ui:SendMail>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="mailException" />
+</ActivityAction.Argument>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: password-expired email failed: &quot; + mailException.Message]" />
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+</If.Then>
+</If>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[currentAccount]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</DoWhile>
+<ui:SetAsset TimeoutMS="{x:Null}" AssetName="[tokenAssetName]" DisplayName="Set Asset - Token" Value="[token]" />
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: TOKEN SAVED to asset &quot; + tokenAssetName + &quot; (account &quot; + currentAccount + &quot;)&quot;]" />
+<ui:SetAsset TimeoutMS="{x:Null}" AssetName="[heartbeatAssetName]" DisplayName="Set Asset - Heartbeat" Value="[Now.ToString(heartbeatFormat)]" />
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: HEARTBEAT UPDATED (&quot; + heartbeatAssetName + &quot;) after login&quot;]" />
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="s:DateTime">[lastRefresh]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="s:DateTime">[Now]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[needLogin]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">False</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</If.Then>
+</If>
+<DoWhile DisplayName="Do While - Wait for next refresh (checks Orchestrator Stop)" Condition="[Not stopRequested AndAlso (Now - lastRefresh).TotalMinutes &lt; refreshIntervalMinutes]">
+<Sequence DisplayName="Wait">
+<Delay Duration="[TimeSpan.FromSeconds(stopCheckSeconds)]" />
+<ui:ShouldStop DisplayName="Should Stop" Result="[stopRequested]" />
+</Sequence>
+</DoWhile>
+<If DisplayName="If - Refresh now?" Condition="[Not stopRequested]">
+<If.Then>
+<Sequence DisplayName="Refresh">
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Refresh_Token.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="Refresh_Token.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="x:String" x:Key="token">[token]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="portalBaseUrl">[config("portalBaseUrl").ToString]</InArgument>
+<InArgument x:TypeArguments="x:Int32" x:Key="refreshMaxAttempts">[config("refreshMaxAttempts").ToObject(Of Int32)()]</InArgument>
+<OutArgument x:TypeArguments="x:Boolean" x:Key="refreshOk">[refreshOk]</OutArgument>
+<OutArgument x:TypeArguments="x:String" x:Key="newToken">[newToken]</OutArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<If DisplayName="If - Refresh succeeded?" Condition="[refreshOk]">
+<If.Then>
+<Sequence DisplayName="Save Refreshed Token">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[token]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[newToken]</InArgument></Assign.Value>
+</Assign>
+<ui:SetAsset TimeoutMS="{x:Null}" AssetName="[tokenAssetName]" DisplayName="Set Asset - Token" Value="[token]" />
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: TOKEN REFRESHED and saved to &quot; + tokenAssetName + &quot; (account &quot; + currentAccount + &quot;)&quot;]" />
+<ui:SetAsset TimeoutMS="{x:Null}" AssetName="[heartbeatAssetName]" DisplayName="Set Asset - Heartbeat" Value="[Now.ToString(heartbeatFormat)]" />
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: HEARTBEAT UPDATED (&quot; + heartbeatAssetName + &quot;) after refresh&quot;]" />
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="s:DateTime">[lastRefresh]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="s:DateTime">[Now]</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence DisplayName="Refresh Failed - Re-login">
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: token refresh FAILED; re-logging in with the same account &quot; + currentAccount]" />
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[needLogin]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">True</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Then>
+</If>
+</Sequence>
+</DoWhile>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: Stop requested from Orchestrator; ending&quot;]" />
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Release_Account.xaml - on normal end" UnSafe="False" WorkflowFileName="Release_Account.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="ui:DatabaseConnection" x:Key="db_conn">[db_conn]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="accountsTable">[accountsTable]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="accountName">[currentAccount]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="lockedBy">[lockedBy]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="reason">process ending (Orchestrator Stop)</InArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence DisplayName="Global Error Handling">
+<ui:LogMessage DisplayName="Log Message" Level="Error" Message="[&quot;Master Login FAILED (account: &quot; + If(String.IsNullOrEmpty(currentAccount), &quot;none&quot;, currentAccount) + &quot;): &quot; + exception.Message]" />
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Release_Account.xaml - on error" UnSafe="False" WorkflowFileName="Release_Account.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="ui:DatabaseConnection" x:Key="db_conn">[db_conn]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="accountsTable">[accountsTable]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="accountName">[currentAccount]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="lockedBy">[lockedBy]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="reason">[&quot;unhandled exception: &quot; + exception.Message]</InArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<Rethrow />
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+</Sequence>
+</Activity>

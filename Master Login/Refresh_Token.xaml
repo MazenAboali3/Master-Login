@@ -1,0 +1,233 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Refresh_Token" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:v="clr-namespace:Vodafone_Egypt_Database_Logging;assembly=Vodafone-Egypt.Database.Logging" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<x:Members>
+<x:Property Name="token" Type="InArgument(x:String)" />
+<x:Property Name="portalBaseUrl" Type="InArgument(x:String)" />
+<x:Property Name="refreshMaxAttempts" Type="InArgument(x:Int32)" />
+<x:Property Name="refreshOk" Type="OutArgument(x:Boolean)" />
+<x:Property Name="newToken" Type="OutArgument(x:String)" />
+</x:Members>
+<mva:VisualBasic.Settings>
+<x:Null />
+</mva:VisualBasic.Settings>
+<sap2010:WorkflowViewState.IdRef>Refresh_Token_1</sap2010:WorkflowViewState.IdRef>
+<TextExpression.NamespacesForImplementation>
+<scg:List x:TypeArguments="x:String" Capacity="116">
+<x:String>System.Activities</x:String>
+<x:String>System.Activities.Statements</x:String>
+<x:String>System.Activities.Expressions</x:String>
+<x:String>System.Activities.Validation</x:String>
+<x:String>System.Activities.XamlIntegration</x:String>
+<x:String>Microsoft.VisualBasic</x:String>
+<x:String>Microsoft.VisualBasic.Activities</x:String>
+<x:String>System</x:String>
+<x:String>System.Collections</x:String>
+<x:String>System.Collections.Generic</x:String>
+<x:String>System.Data</x:String>
+<x:String>System.Diagnostics</x:String>
+<x:String>System.Drawing</x:String>
+<x:String>System.IO</x:String>
+<x:String>System.Linq</x:String>
+<x:String>System.Net.Mail</x:String>
+<x:String>System.Xml</x:String>
+<x:String>System.Xml.Linq</x:String>
+<x:String>UiPath.Core</x:String>
+<x:String>UiPath.Core.Activities</x:String>
+<x:String>System.Windows.Markup</x:String>
+<x:String>System.ComponentModel</x:String>
+<x:String>System.Runtime.Serialization</x:String>
+<x:String>System.Xml.Serialization</x:String>
+<x:String>UiPath.CSV</x:String>
+<x:String>UiPath.CSV.Activities</x:String>
+<x:String>System.Reflection</x:String>
+<x:String>System.Runtime.InteropServices</x:String>
+<x:String>UiPath.DataTableUtilities</x:String>
+<x:String>System.Collections.ObjectModel</x:String>
+<x:String>System.Activities.DynamicUpdate</x:String>
+<x:String>UiPath.UIAutomationNext.Enums</x:String>
+<x:String>UiPath.UIAutomationCore.Contracts</x:String>
+<x:String>UiPath.UIAutomationNext.Activities</x:String>
+<x:String>UiPath.Platform.ObjectLibrary</x:String>
+<x:String>UiPath.Shared.Activities</x:String>
+<x:String>System.Security</x:String>
+<x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+<x:String>UiPath.UIAutomationNext.Contracts</x:String>
+<x:String>UiPath.FTP</x:String>
+<x:String>UiPath.FTP.Activities</x:String>
+<x:String>UiPath.Mail</x:String>
+<x:String>UiPath.Mail.SMTP.Activities</x:String>
+<x:String>UiPath.Mail.Activities</x:String>
+<x:String>UiPath.Platform.ResourceHandling</x:String>
+<x:String>UiPath.Database</x:String>
+<x:String>Vodafone_Egypt_Database_Logging</x:String>
+<x:String>System.Net</x:String>
+<x:String>UiPath.Mail.Activities.Business.HtmlEditor</x:String>
+<x:String>UiPath.Mail.Activities.Business</x:String>
+<x:String>Newtonsoft.Json.Linq</x:String>
+<x:String>Newtonsoft.Json</x:String>
+<x:String>System.Dynamic</x:String>
+<x:String>System.Collections.Specialized</x:String>
+<x:String>UiPath.Web</x:String>
+<x:String>UiPath.Web.Activities</x:String>
+<x:String>UiPath.Database.Activities</x:String>
+<x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+<x:String>UiPath.Core.Activities.Orchestrator</x:String>
+<x:String>Microsoft.Exchange.WebServices.Data</x:String>
+<x:String>UiPath.Mail.Exchange</x:String>
+<x:String>UiPath.Mail.Exchange.Activities</x:String>
+<x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+<x:String>System.Text.RegularExpressions</x:String>
+<x:String>UiPath.Excel</x:String>
+<x:String>UiPath.Excel.Activities</x:String>
+</scg:List>
+</TextExpression.NamespacesForImplementation>
+<TextExpression.ReferencesForImplementation>
+<scg:List x:TypeArguments="AssemblyReference" Capacity="90">
+<AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+<AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+<AssemblyReference>mscorlib</AssemblyReference>
+<AssemblyReference>Newtonsoft.Json</AssemblyReference>
+<AssemblyReference>NPOI</AssemblyReference>
+<AssemblyReference>PresentationCore</AssemblyReference>
+<AssemblyReference>PresentationFramework</AssemblyReference>
+<AssemblyReference>System</AssemblyReference>
+<AssemblyReference>System.Activities</AssemblyReference>
+<AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+<AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+<AssemblyReference>System.Core</AssemblyReference>
+<AssemblyReference>System.Data</AssemblyReference>
+<AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+<AssemblyReference>System.Drawing</AssemblyReference>
+<AssemblyReference>System.Linq</AssemblyReference>
+<AssemblyReference>System.Memory</AssemblyReference>
+<AssemblyReference>System.ObjectModel</AssemblyReference>
+<AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+<AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+<AssemblyReference>System.ServiceModel</AssemblyReference>
+<AssemblyReference>System.ValueTuple</AssemblyReference>
+<AssemblyReference>System.Xaml</AssemblyReference>
+<AssemblyReference>System.Xml</AssemblyReference>
+<AssemblyReference>System.Xml.Linq</AssemblyReference>
+<AssemblyReference>UiPath.Database</AssemblyReference>
+<AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Excel</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+<AssemblyReference>UiPath.FTP</AssemblyReference>
+<AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Platform</AssemblyReference>
+<AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Web</AssemblyReference>
+<AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+<AssemblyReference>Vodafone-Egypt.Database.Logging</AssemblyReference>
+<AssemblyReference>WindowsBase</AssemblyReference>
+<AssemblyReference>System.Collections.Immutable</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices.Auth</AssemblyReference>
+<AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+</scg:List>
+</TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Refresh Token">
+<Sequence.Variables>
+<Variable x:TypeArguments="x:Int32" Name="attempt" Default="0" />
+<Variable x:TypeArguments="x:Boolean" Name="ok" Default="False" />
+<Variable x:TypeArguments="x:String" Name="refresh_response_content" />
+<Variable x:TypeArguments="x:Int32" Name="refresh_response_status" />
+<Variable x:TypeArguments="njl:JObject" Name="refresh_jObject" />
+</Sequence.Variables>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[newToken]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
+</Assign>
+<DoWhile DisplayName="Do While - Refresh attempts" Condition="[Not ok AndAlso attempt &lt; refreshMaxAttempts]">
+<Sequence DisplayName="Refresh Attempt">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Int32">[attempt]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Int32">[attempt + 1]</InArgument></Assign.Value>
+</Assign>
+<TryCatch DisplayName="Try Catch - Refresh">
+<TryCatch.Try>
+<Sequence>
+<ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" Body="{x:Null}" AcceptFormat="JSON" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="Refresh Token HTTP Request" EndPoint="[portalBaseUrl.TrimEnd(&quot;/&quot;c) + &quot;/refresh&quot;]" Method="GET" Result="[refresh_response_content]" StatusCode="[refresh_response_status]" TimeoutMS="300000">
+<ui:HttpClient.Attachments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Attachments>
+<ui:HttpClient.Cookies>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Cookies>
+<ui:HttpClient.Headers>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+<InArgument x:TypeArguments="x:String" x:Key="Authorization">[token]</InArgument>
+</scg:Dictionary>
+</ui:HttpClient.Headers>
+<ui:HttpClient.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Parameters>
+<ui:HttpClient.UrlSegments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.UrlSegments>
+</ui:HttpClient>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: refresh attempt &quot; + attempt.ToString + &quot;/&quot; + refreshMaxAttempts.ToString + &quot; status &quot; + refresh_response_status.ToString]" />
+<If Condition="[refresh_response_status = 200]">
+<If.Then>
+<Sequence>
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize JSON - Refresh" JsonObject="[refresh_jObject]" JsonString="[refresh_response_content]" />
+<If Condition="[refresh_jObject(&quot;result&quot;) IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(refresh_jObject(&quot;result&quot;).ToString)]">
+<If.Then>
+<Sequence>
+<Assign DisplayName="Assign token">
+<Assign.To><OutArgument x:TypeArguments="x:String">[newToken]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[refresh_jObject("result").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[ok]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">True</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</If.Then>
+<If.Else>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: refresh returned 200 without a token: &quot; + refresh_response_content]" />
+</If.Else>
+</If>
+</Sequence>
+</If.Then>
+<If.Else>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: refresh failed (&quot; + refresh_response_status.ToString + &quot;): &quot; + If(refresh_response_content, &quot;&quot;)]" />
+</If.Else>
+</If>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: refresh attempt &quot; + attempt.ToString + &quot; threw: &quot; + exception.Message]" />
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+<If Condition="[Not ok AndAlso attempt &lt; refreshMaxAttempts]">
+<If.Then>
+<Delay Duration="00:00:10" />
+</If.Then>
+</If>
+</Sequence>
+</DoWhile>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[refreshOk]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">[ok]</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</Activity>

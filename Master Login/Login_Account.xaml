@@ -1,0 +1,405 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Login_Account" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:v="clr-namespace:Vodafone_Egypt_Database_Logging;assembly=Vodafone-Egypt.Database.Logging" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:str="clr-namespace:System.Text.RegularExpressions;assembly=System" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<x:Members>
+<x:Property Name="accountName" Type="InArgument(x:String)" />
+<x:Property Name="db_conn" Type="InArgument(ui:DatabaseConnection)" />
+<x:Property Name="otpTable" Type="InArgument(x:String)" />
+<x:Property Name="portalBaseUrl" Type="InArgument(x:String)" />
+<x:Property Name="captchaImagePath" Type="InArgument(x:String)" />
+<x:Property Name="otpMaxTrials" Type="InArgument(x:Int32)" />
+<x:Property Name="otpWaitMinutes" Type="InArgument(x:Int32)" />
+<x:Property Name="otpPollSeconds" Type="InArgument(x:Int32)" />
+<x:Property Name="signInMaxAttempts" Type="InArgument(x:Int32)" />
+<x:Property Name="loginResult" Type="OutArgument(x:String)" />
+<x:Property Name="token" Type="OutArgument(x:String)" />
+</x:Members>
+<mva:VisualBasic.Settings>
+<x:Null />
+</mva:VisualBasic.Settings>
+<sap2010:WorkflowViewState.IdRef>Login_Account_1</sap2010:WorkflowViewState.IdRef>
+<TextExpression.NamespacesForImplementation>
+<scg:List x:TypeArguments="x:String" Capacity="116">
+<x:String>System.Activities</x:String>
+<x:String>System.Activities.Statements</x:String>
+<x:String>System.Activities.Expressions</x:String>
+<x:String>System.Activities.Validation</x:String>
+<x:String>System.Activities.XamlIntegration</x:String>
+<x:String>Microsoft.VisualBasic</x:String>
+<x:String>Microsoft.VisualBasic.Activities</x:String>
+<x:String>System</x:String>
+<x:String>System.Collections</x:String>
+<x:String>System.Collections.Generic</x:String>
+<x:String>System.Data</x:String>
+<x:String>System.Diagnostics</x:String>
+<x:String>System.Drawing</x:String>
+<x:String>System.IO</x:String>
+<x:String>System.Linq</x:String>
+<x:String>System.Net.Mail</x:String>
+<x:String>System.Xml</x:String>
+<x:String>System.Xml.Linq</x:String>
+<x:String>UiPath.Core</x:String>
+<x:String>UiPath.Core.Activities</x:String>
+<x:String>System.Windows.Markup</x:String>
+<x:String>System.ComponentModel</x:String>
+<x:String>System.Runtime.Serialization</x:String>
+<x:String>System.Xml.Serialization</x:String>
+<x:String>UiPath.CSV</x:String>
+<x:String>UiPath.CSV.Activities</x:String>
+<x:String>System.Reflection</x:String>
+<x:String>System.Runtime.InteropServices</x:String>
+<x:String>UiPath.DataTableUtilities</x:String>
+<x:String>System.Collections.ObjectModel</x:String>
+<x:String>System.Activities.DynamicUpdate</x:String>
+<x:String>UiPath.UIAutomationNext.Enums</x:String>
+<x:String>UiPath.UIAutomationCore.Contracts</x:String>
+<x:String>UiPath.UIAutomationNext.Activities</x:String>
+<x:String>UiPath.Platform.ObjectLibrary</x:String>
+<x:String>UiPath.Shared.Activities</x:String>
+<x:String>System.Security</x:String>
+<x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+<x:String>UiPath.UIAutomationNext.Contracts</x:String>
+<x:String>UiPath.FTP</x:String>
+<x:String>UiPath.FTP.Activities</x:String>
+<x:String>UiPath.Mail</x:String>
+<x:String>UiPath.Mail.SMTP.Activities</x:String>
+<x:String>UiPath.Mail.Activities</x:String>
+<x:String>UiPath.Platform.ResourceHandling</x:String>
+<x:String>UiPath.Database</x:String>
+<x:String>Vodafone_Egypt_Database_Logging</x:String>
+<x:String>System.Net</x:String>
+<x:String>UiPath.Mail.Activities.Business.HtmlEditor</x:String>
+<x:String>UiPath.Mail.Activities.Business</x:String>
+<x:String>Newtonsoft.Json.Linq</x:String>
+<x:String>Newtonsoft.Json</x:String>
+<x:String>System.Dynamic</x:String>
+<x:String>System.Collections.Specialized</x:String>
+<x:String>UiPath.Web</x:String>
+<x:String>UiPath.Web.Activities</x:String>
+<x:String>UiPath.Database.Activities</x:String>
+<x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+<x:String>UiPath.Core.Activities.Orchestrator</x:String>
+<x:String>Microsoft.Exchange.WebServices.Data</x:String>
+<x:String>UiPath.Mail.Exchange</x:String>
+<x:String>UiPath.Mail.Exchange.Activities</x:String>
+<x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+<x:String>System.Text.RegularExpressions</x:String>
+<x:String>UiPath.Excel</x:String>
+<x:String>UiPath.Excel.Activities</x:String>
+</scg:List>
+</TextExpression.NamespacesForImplementation>
+<TextExpression.ReferencesForImplementation>
+<scg:List x:TypeArguments="AssemblyReference" Capacity="90">
+<AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+<AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+<AssemblyReference>mscorlib</AssemblyReference>
+<AssemblyReference>Newtonsoft.Json</AssemblyReference>
+<AssemblyReference>NPOI</AssemblyReference>
+<AssemblyReference>PresentationCore</AssemblyReference>
+<AssemblyReference>PresentationFramework</AssemblyReference>
+<AssemblyReference>System</AssemblyReference>
+<AssemblyReference>System.Activities</AssemblyReference>
+<AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+<AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+<AssemblyReference>System.Core</AssemblyReference>
+<AssemblyReference>System.Data</AssemblyReference>
+<AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+<AssemblyReference>System.Drawing</AssemblyReference>
+<AssemblyReference>System.Linq</AssemblyReference>
+<AssemblyReference>System.Memory</AssemblyReference>
+<AssemblyReference>System.ObjectModel</AssemblyReference>
+<AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+<AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+<AssemblyReference>System.ServiceModel</AssemblyReference>
+<AssemblyReference>System.ValueTuple</AssemblyReference>
+<AssemblyReference>System.Xaml</AssemblyReference>
+<AssemblyReference>System.Xml</AssemblyReference>
+<AssemblyReference>System.Xml.Linq</AssemblyReference>
+<AssemblyReference>UiPath.Database</AssemblyReference>
+<AssemblyReference>UiPath.Database.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Excel</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+<AssemblyReference>UiPath.FTP</AssemblyReference>
+<AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Platform</AssemblyReference>
+<AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities</AssemblyReference>
+<AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+<AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+<AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+<AssemblyReference>UiPath.Web</AssemblyReference>
+<AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+<AssemblyReference>Vodafone-Egypt.Database.Logging</AssemblyReference>
+<AssemblyReference>WindowsBase</AssemblyReference>
+<AssemblyReference>System.Collections.Immutable</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices</AssemblyReference>
+<AssemblyReference>Microsoft.Exchange.WebServices.Auth</AssemblyReference>
+<AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+<AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+</scg:List>
+</TextExpression.ReferencesForImplementation>
+<Sequence DisplayName="Login Account (captcha + sign-in + OTP)">
+<Sequence.Variables>
+<Variable x:TypeArguments="x:String" Name="username" />
+<Variable x:TypeArguments="ss:SecureString" Name="password" />
+<Variable x:TypeArguments="x:String" Name="captcha" />
+<Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="cookie_firstPart" />
+<Variable x:TypeArguments="scg:IEnumerable(str:Match)" Name="cookie_secondPart" />
+<Variable x:TypeArguments="x:String" Name="response_content" />
+<Variable x:TypeArguments="x:Int32" Name="response_status" />
+<Variable x:TypeArguments="njl:JObject" Name="jObject" />
+<Variable x:TypeArguments="njl:JObject" Name="Login_info" />
+<Variable x:TypeArguments="x:String" Name="signinToken" />
+<Variable x:TypeArguments="x:String" Name="change_pass_value" />
+<Variable x:TypeArguments="s:DateTime" Name="otp_time" />
+<Variable x:TypeArguments="sd:DataTable" Name="otp_DT" />
+<Variable x:TypeArguments="x:String" Name="otp" />
+<Variable x:TypeArguments="x:Int32" Name="otpTrials" Default="0" />
+<Variable x:TypeArguments="x:Int32" Name="signInAttempt" Default="0" />
+<Variable x:TypeArguments="x:Boolean" Name="signedIn" Default="False" />
+</Sequence.Variables>
+<Assign DisplayName="Assign loginResult = empty">
+<Assign.To><OutArgument x:TypeArguments="x:String">[loginResult]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign token = empty">
+<Assign.To><OutArgument x:TypeArguments="x:String">[token]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[String.Empty]</InArgument></Assign.Value>
+</Assign>
+<ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[accountName]" CacheStrategy="None" DisplayName="Get Credential - account" Password="[password]" Username="[username]" />
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: credential loaded for account &quot; + accountName + &quot; (user &quot; + username + &quot;)&quot;]" />
+<DoWhile DisplayName="Do While - OTP trials" Condition="[String.IsNullOrEmpty(loginResult)]">
+<Sequence DisplayName="OTP Trial">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[signedIn]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">False</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Int32">[signInAttempt]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Int32">0</InArgument></Assign.Value>
+</Assign>
+<DoWhile DisplayName="Do While - Sign In (captcha retries, not OTP trials)" Condition="[Not signedIn]">
+<Sequence DisplayName="Sign In Attempt">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Int32">[signInAttempt]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Int32">[signInAttempt + 1]</InArgument></Assign.Value>
+</Assign>
+<TryCatch DisplayName="Try Catch - Sign In">
+<TryCatch.Try>
+<Sequence DisplayName="Captcha + Sign In">
+<ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Solve Captcha.xaml - Invoke Workflow File" UnSafe="False" WorkflowFileName="Solve Captcha.xaml">
+<ui:InvokeWorkflowFile.Arguments>
+<InArgument x:TypeArguments="x:String" x:Key="Image_Path">[captchaImagePath]</InArgument>
+<OutArgument x:TypeArguments="x:String" x:Key="captcha_value">[captcha]</OutArgument>
+<OutArgument x:TypeArguments="scg:IEnumerable(str:Match)" x:Key="cookie_firstPart">[cookie_firstPart]</OutArgument>
+<OutArgument x:TypeArguments="scg:IEnumerable(str:Match)" x:Key="cookie_secondPart">[cookie_secondPart]</OutArgument>
+<InArgument x:TypeArguments="x:String" x:Key="token">[String.Empty]</InArgument>
+</ui:InvokeWorkflowFile.Arguments>
+</ui:InvokeWorkflowFile>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: captcha solved for &quot; + accountName + &quot; (sign-in attempt &quot; + signInAttempt.ToString + &quot;/&quot; + signInMaxAttempts.ToString + &quot;)&quot;]" />
+<ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="ANY" Body="[&quot;{&quot;&quot;username&quot;&quot;:&quot;&quot;&quot;+username+&quot;&quot;&quot;,&quot;&quot;password&quot;&quot;:&quot;&quot;&quot;+new System.Net.NetworkCredential(string.Empty, password).Password+&quot;&quot;&quot;,&quot;&quot;captchaCode&quot;&quot;:&quot;&quot;&quot;+captcha+&quot;&quot;&quot;}&quot;]" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="Sign In HTTP Request (sends OTP)" EndPoint="[portalBaseUrl.TrimEnd(&quot;/&quot;c) + &quot;/signin&quot;]" Method="POST" Result="[response_content]" StatusCode="[response_status]" TimeoutMS="6000">
+<ui:HttpClient.Attachments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Attachments>
+<ui:HttpClient.Cookies>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+<InArgument x:TypeArguments="x:String" x:Key="JSESSIONID">[cookie_firstPart(0).groups(1).tostring.replace("JSESSIONID=","").replace(";","")]</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="TS0155b883">[cookie_secondpart(0).groups(1).tostring.replace("TS0155b883=","").replace(";","")]</InArgument>
+</scg:Dictionary>
+</ui:HttpClient.Cookies>
+<ui:HttpClient.Headers>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+<InArgument x:TypeArguments="x:String" x:Key="Host">10.20.129.197</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="Referer">https://10.20.129.197/ftthPortal/</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="User-Agent">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36 Edg/127.0.0.0</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="Content-Type">application/json</InArgument>
+</scg:Dictionary>
+</ui:HttpClient.Headers>
+<ui:HttpClient.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Parameters>
+<ui:HttpClient.UrlSegments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.UrlSegments>
+</ui:HttpClient>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: sign-in response status &quot; + response_status.ToString + &quot; for &quot; + accountName]" />
+<If DisplayName="If - Sign-in rejected?" Condition="[response_status &lt;&gt; 200 OrElse response_content Is Nothing OrElse response_content.ToLower.Contains(&quot;invalid&quot;)]">
+<If.Then>
+<Throw Exception="[New Exception(&quot;Sign-in rejected (status &quot; + response_status.ToString + &quot;): &quot; + If(response_content, &quot;&quot;))]" />
+</If.Then>
+</If>
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize JSON - Sign In" JsonObject="[jObject]" JsonString="[response_content]" />
+<Assign DisplayName="Assign signinToken">
+<Assign.To><OutArgument x:TypeArguments="x:String">[signinToken]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[jObject("token").ToString]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:Boolean">[signedIn]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Boolean">True</InArgument></Assign.Value>
+</Assign>
+</Sequence>
+</TryCatch.Try>
+<TryCatch.Catches>
+<Catch x:TypeArguments="s:Exception">
+<ActivityAction x:TypeArguments="s:Exception">
+<ActivityAction.Argument>
+<DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+</ActivityAction.Argument>
+<Sequence DisplayName="Sign-in attempt failed">
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: sign-in attempt &quot; + signInAttempt.ToString + &quot;/&quot; + signInMaxAttempts.ToString + &quot; failed for &quot; + accountName + &quot;: &quot; + exception.Message]" />
+<If Condition="[signInAttempt &gt;= signInMaxAttempts]">
+<If.Then>
+<Throw Exception="[New Exception(&quot;Sign-in failed &quot; + signInMaxAttempts.ToString + &quot; times for account &quot; + accountName + &quot; (captcha or credentials). Last error: &quot; + exception.Message)]" />
+</If.Then>
+<If.Else>
+<Delay Duration="00:00:03" />
+</If.Else>
+</If>
+</Sequence>
+</ActivityAction>
+</Catch>
+</TryCatch.Catches>
+</TryCatch>
+</Sequence>
+</DoWhile>
+<Assign DisplayName="Assign otpTrials + 1">
+<Assign.To><OutArgument x:TypeArguments="x:Int32">[otpTrials]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:Int32">[otpTrials + 1]</InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign otp_time">
+<Assign.To><OutArgument x:TypeArguments="s:DateTime">[otp_time]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="s:DateTime">[Now]</InArgument></Assign.Value>
+</Assign>
+<Assign DisplayName="Assign otp_DT = empty">
+<Assign.To><OutArgument x:TypeArguments="sd:DataTable">[otp_DT]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="sd:DataTable">[New System.Data.DataTable()]</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: OTP trial &quot; + otpTrials.ToString + &quot;/&quot; + otpMaxTrials.ToString + &quot; for &quot; + accountName + &quot; - sign-in OK, OTP requested. Waiting up to &quot; + otpWaitMinutes.ToString + &quot; min for it in &quot; + otpTable]" />
+<DoWhile DisplayName="Do While - Wait For OTP In DB" Condition="[otp_DT.Rows.Count = 0 AndAlso Now &lt; otp_time.AddMinutes(otpWaitMinutes)]">
+<Sequence DisplayName="Poll OTP">
+<ui:ExecuteQuery ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DataTable="[otp_DT]" DisplayName="Execute Query - Read OTP" ExistingDbConnection="[db_conn]" Sql="[&quot;SELECT * FROM &quot; + otpTable + &quot; where used='FALSE' and time &gt;'&quot; + otp_time.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;) + &quot;' &quot;]">
+<ui:ExecuteQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument" />
+</ui:ExecuteQuery.Parameters>
+</ui:ExecuteQuery>
+<If Condition="[otp_DT.Rows.Count = 0]">
+<If.Then>
+<Delay Duration="[TimeSpan.FromSeconds(otpPollSeconds)]" />
+</If.Then>
+</If>
+</Sequence>
+</DoWhile>
+<If DisplayName="If - OTP found?" Condition="[otp_DT.Rows.Count &gt; 0]">
+<If.Then>
+<Sequence DisplayName="Submit OTP">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[otp]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[otp_DT.Rows(0).Item("otp_code").ToString]</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: OTP found in DB for &quot; + accountName + &quot; on trial &quot; + otpTrials.ToString]" />
+<ui:ExecuteNonQuery AffectedRecords="{x:Null}" ContinueOnError="{x:Null}" TimeoutMS="{x:Null}" CommandType="Text" DisplayName="Execute Non Query - Mark OTP used" ExistingDbConnection="[db_conn]" Sql="[&quot;UPDATE &quot; + otpTable + &quot; SET [used] = 'TRUE' where otp_code='&quot; + otp + &quot;' and Source='bitstream'&quot;]">
+<ui:ExecuteNonQuery.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, Argument" />
+</ui:ExecuteNonQuery.Parameters>
+</ui:ExecuteNonQuery>
+<ui:RetryScope ContinueOnError="{x:Null}" DisplayName="Retry Scope - authotp" NumberOfRetries="3" RetryInterval="00:00:03">
+<ui:RetryScope.ActivityBody>
+<ActivityAction>
+<Sequence DisplayName="Action">
+<ui:HttpClient ConsumerKey="{x:Null}" ConsumerSecret="{x:Null}" ContinueOnError="{x:Null}" OAuth1Token="{x:Null}" OAuth1TokenSecret="{x:Null}" OAuth2Token="{x:Null}" Password="{x:Null}" ResourcePath="{x:Null}" ResponseHeaders="{x:Null}" SecureClientCertificatePassword="{x:Null}" SecurePassword="{x:Null}" Username="{x:Null}" AcceptFormat="JSON" Body="[&quot;{&quot;&quot;otp&quot;&quot;:&quot;&quot;&quot;+otp+&quot;&quot;&quot;,&quot;&quot;headers&quot;&quot;:{&quot;&quot;normalizedNames&quot;&quot;:{},&quot;&quot;lazyUpdate&quot;&quot;:null}}&quot;]" BodyFormat="application/json" ClientCertificate="[Nothing]" ClientCertificatePassword="[Nothing]" DisplayName="OTP HTTP Request" EndPoint="[portalBaseUrl.TrimEnd(&quot;/&quot;c) + &quot;/authotp&quot;]" Method="POST" Result="[response_content]" StatusCode="[response_status]" TimeoutMS="6000">
+<ui:HttpClient.Attachments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Attachments>
+<ui:HttpClient.Cookies>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Cookies>
+<ui:HttpClient.Headers>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)">
+<InArgument x:TypeArguments="x:String" x:Key="Host">10.20.129.197</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="Referer">https://10.20.129.197/ftthPortal/</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="User-Agent">Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36 Edg/127.0.0.0</InArgument>
+<InArgument x:TypeArguments="x:String" x:Key="Authorization">[signinToken]</InArgument>
+</scg:Dictionary>
+</ui:HttpClient.Headers>
+<ui:HttpClient.Parameters>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.Parameters>
+<ui:HttpClient.UrlSegments>
+<scg:Dictionary x:TypeArguments="x:String, InArgument(x:String)" />
+</ui:HttpClient.UrlSegments>
+</ui:HttpClient>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: authotp response &quot; + response_status.ToString + &quot;: &quot; + response_content]" />
+<If Condition="[response_status &lt;&gt; 200]">
+<If.Then>
+<Throw Exception="[New Exception(&quot;authotp failed with status &quot; + response_status.ToString + &quot;: &quot; + If(response_content, &quot;&quot;))]" />
+</If.Then>
+</If>
+</Sequence>
+</ActivityAction>
+</ui:RetryScope.ActivityBody>
+<ui:RetryScope.Condition>
+<ActivityFunc x:TypeArguments="x:Boolean" />
+</ui:RetryScope.Condition>
+</ui:RetryScope>
+<ui:DeserializeJson x:TypeArguments="njl:JObject" DisplayName="Deserialize JSON - Login_info" JsonObject="[Login_info]" JsonString="[response_content]" />
+<If Condition="[Login_info(&quot;changePassFlage&quot;) Is Nothing]">
+<If.Then>
+<Throw Exception="[New Exception(&quot;authotp response has no changePassFlage for account &quot; + accountName + &quot;: &quot; + response_content)]" />
+</If.Then>
+</If>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[change_pass_value]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[Login_info("changePassFlage").ToString]</InArgument></Assign.Value>
+</Assign>
+<If DisplayName="If - Change password required?" Condition="[change_pass_value.Trim.Equals(&quot;False&quot;, StringComparison.OrdinalIgnoreCase)]">
+<If.Then>
+<Sequence DisplayName="Login Succeeded">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[token]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">[signinToken]</InArgument></Assign.Value>
+</Assign>
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[loginResult]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">success</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Info" Message="[&quot;Master Login: login SUCCEEDED for &quot; + accountName]" />
+</Sequence>
+</If.Then>
+<If.Else>
+<Sequence DisplayName="Password Expired">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[loginResult]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">password expired</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: account &quot; + accountName + &quot; must change its password (changePassFlage=&quot; + change_pass_value + &quot;)&quot;]" />
+</Sequence>
+</If.Else>
+</If>
+</Sequence>
+</If.Then>
+<If.Else>
+<If DisplayName="If - OTP trials exhausted?" Condition="[otpTrials &gt;= otpMaxTrials]">
+<If.Then>
+<Sequence DisplayName="OTP Trials Finished">
+<Assign>
+<Assign.To><OutArgument x:TypeArguments="x:String">[loginResult]</OutArgument></Assign.To>
+<Assign.Value><InArgument x:TypeArguments="x:String">otp trials finished</InArgument></Assign.Value>
+</Assign>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: no OTP arrived for &quot; + accountName + &quot; after &quot; + otpTrials.ToString + &quot; sign-in (OTP) requests&quot;]" />
+</Sequence>
+</If.Then>
+<If.Else>
+<ui:LogMessage DisplayName="Log Message" Level="Warn" Message="[&quot;Master Login: no OTP within &quot; + otpWaitMinutes.ToString + &quot; min for &quot; + accountName + &quot; (trial &quot; + otpTrials.ToString + &quot;/&quot; + otpMaxTrials.ToString + &quot;); sending sign-in again&quot;]" />
+</If.Else>
+</If>
+</If.Else>
+</If>
+</Sequence>
+</DoWhile>
+</Sequence>
+</Activity>
